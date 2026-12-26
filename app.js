@@ -27,7 +27,37 @@
   }
   function lerPref(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } }
   function salvarPref(k, v) { try { localStorage.setItem(k, v ? '1' : '0'); } catch (e) {} }
-  function tirarInicio() { if ($inicio) { $inicio.remove(); $inicio = null; } }
+
+  // ---------- menu principal ----------
+  var $menu = document.getElementById('btnMenu');
+  var noMenu = true;
+  function tirarInicio() {
+    if (!noMenu) return;
+    noMenu = false;
+    $inicio.hidden = true;
+    $menu.hidden = false;
+    // o botão "voltar" do celular também leva ao menu, em vez de fechar o app
+    history.pushState({ g17: 'resposta' }, '');
+  }
+  function mostrarMenu() {
+    if (noMenu) return;
+    noMenu = true;
+    pararAudio();
+    if (ouvindo) { try { rec.abort(); } catch (e) {} }
+    while ($inicio.nextSibling) $conv.removeChild($inicio.nextSibling);
+    $inicio.hidden = false;
+    $menu.hidden = true;
+    $inp.value = '';
+    window.scrollTo(0, 0);
+  }
+  function voltarMenu() {
+    if (noMenu) return;
+    mostrarMenu();
+    history.back();
+  }
+  window.addEventListener('popstate', mostrarMenu);
+  $menu.addEventListener('click', voltarMenu);
+  function botaoMenu() { return botao('voltar', '← Menu principal', voltarMenu); }
 
   // ---------- áudio (leitura em voz alta) ----------
   var tts = 'speechSynthesis' in window;
@@ -146,6 +176,7 @@
       relacionados.forEach(function (x) { rel.appendChild(botao('chip', x.topico, function () { mostrar(x); })); });
       card.appendChild(rel);
     }
+    card.appendChild(botaoMenu());
     $conv.appendChild(card);
     if (lerAlto) falar(f, card._ouvir);
     rolarPara(p);
@@ -159,7 +190,9 @@
       tirarInicio();
       var p = el('div', 'perg', texto);
       $conv.appendChild(p);
-      $conv.appendChild(cartao({ tema: 'Sem resposta', topico: 'Não consta no material', resposta: 'Fale com a coordenação pelo rádio.', passos: ['Não invente regras: na dúvida, peça ajuda imediatamente.', 'Tente outras palavras: área, local ou função.', 'Ou navegue pelos temas na tela inicial.'] }, true));
+      var semResposta = cartao({ tema: 'Sem resposta', topico: 'Não consta no material', resposta: 'Fale com a coordenação pelo rádio.', passos: ['Não invente regras: na dúvida, peça ajuda imediatamente.', 'Tente outras palavras: área, local ou função.', 'Ou volte ao menu principal e navegue pelos temas.'] }, true);
+      semResposta.appendChild(botaoMenu());
+      $conv.appendChild(semResposta);
       if (lerAlto && tts) { pararAudio(); var u = new SpeechSynthesisUtterance('Não consta no material. Fale com a coordenação pelo rádio.'); u.lang = 'pt-BR'; if (vozBR) u.voice = vozBR; speechSynthesis.speak(u); }
       rolarPara(p);
       return;
@@ -177,6 +210,7 @@
     var wrap = el('div', 'lista-chips');
     eng.porTema(tema).forEach(function (f) { wrap.appendChild(botao('chip', f.topico, function () { mostrar(f); })); });
     box.appendChild(wrap);
+    box.appendChild(botaoMenu());
     $conv.appendChild(box);
     rolarPara(p);
   }

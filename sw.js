@@ -1,6 +1,6 @@
 /* Cache offline. Ao atualizar a base, suba a versão abaixo. */
-var VERSAO = 'g17-reveillon-v18';
-var ARQUIVOS = ['./', 'index.html', 'style.css?v=18', 'porta.js?v=18', 'base.json?v=18', 'abertura.mp4?v=18', 'engine.js?v=18', 'app.js?v=18', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+var VERSAO = 'g17-reveillon-v19';
+var ARQUIVOS = ['./', 'index.html', 'style.css?v=19', 'porta.js?v=19', 'base.json?v=19', 'abertura.mp4?v=19', 'engine.js?v=19', 'app.js?v=19', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); }));

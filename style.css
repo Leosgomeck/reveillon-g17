@@ -186,3 +186,10 @@ body {
 .porta :focus-visible, .pular:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .som { right: auto; left: 16px; }
 .som[hidden] { display: none; }
+
+/* Voltar ao menu principal */
+.inicio[hidden], .menu[hidden] { display: none; }
+.topo-acoes { display: flex; align-items: center; gap: 8px; }
+.menu { height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--verm); background: var(--sup); color: #fff; font: 600 15px var(--corpo); cursor: pointer; white-space: nowrap; }
+.voltar { display: block; width: 100%; min-height: 50px; margin-top: 16px; border: 1px solid var(--verm); border-radius: 10px; background: var(--sup2); color: #fff; font: 600 16px var(--corpo); cursor: pointer; }
+.menu:active, .voltar:active { background: var(--verm); }
