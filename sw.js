@@ -1,0 +1,29 @@
+/* Cache offline. Ao atualizar a base, suba a versão abaixo. */
+var VERSAO = 'g17-reveillon-v18';
+var ARQUIVOS = ['./', 'index.html', 'style.css?v=18', 'porta.js?v=18', 'base.json?v=18', 'abertura.mp4?v=18', 'engine.js?v=18', 'app.js?v=18', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); }));
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.filter(function (k) { return k !== VERSAO; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+// Rede primeiro (pega atualização da base), cache se estiver sem sinal.
+self.addEventListener('fetch', function (e) {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    fetch(e.request, { cache: 'no-cache' }).then(function (r) {
+      if (r && (r.ok || r.type === 'opaque')) {
+        var copia = r.clone();
+        caches.open(VERSAO).then(function (c) { c.put(e.request, copia); });
+      }
+      return r;
+    }).catch(function () {
+      return caches.match(e.request).then(function (m) { return m || caches.match('index.html'); });
+    })
+  );
+});

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Réveillon G17 · Guia da Equipe</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=18">
+</head>
+<body class="fechado">
+  <div id="abertura" class="abertura">
+    <video id="video" playsinline preload="auto" aria-hidden="true"></video>
+    <button type="button" id="btnSom" class="pular som" hidden>Tocar com som</button>
+    <button type="button" id="btnPular" class="pular">Pular</button>
+  </div>
+
+  <form id="porta" class="porta" hidden autocomplete="off">
+    <span class="marca-nome">GALPÃO <b>17</b></span>
+    <span class="marca-sub">RÉVEILLON · GUIA DA EQUIPE</span>
+    <label for="senha">Digite a senha da equipe</label>
+    <div class="porta-campo">
+      <input id="senha" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" enterkeyhint="go" required>
+      <button type="button" id="btnVer" aria-pressed="false">Mostrar</button>
+    </div>
+    <p id="portaErro" class="porta-erro" role="alert"></p>
+    <button type="submit" id="btnEntrar" class="porta-entrar">Entrar</button>
+    <p class="porta-ajuda">Não tem a senha? Fale com a gerente.</p>
+  </form>
+
+  <header class="topo">
+    <div class="marca">
+      <span class="marca-nome">GALPÃO <b>17</b></span>
+      <span class="marca-sub">RÉVEILLON · GUIA DA EQUIPE</span>
+    </div>
+    <button id="btnVoz" class="icone" aria-pressed="false" aria-label="Ler todas as respostas automaticamente" title="Ler respostas automaticamente">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path id="ondas" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.8 5.7a9 9 0 0 1 0 12.6"/></svg>
+    </button>
+  </header>
+
+  <main id="conversa" class="conversa" aria-live="polite">
+    <section id="inicio" class="inicio">
+      <h1>Pergunte. <span>Resposta direta.</span></h1>
+      <p>Digite, fale no microfone ou escolha um tema. Toque em ▶ Ouvir para escutar a resposta.</p>
+      <button type="button" class="basico" id="btnBasico"><b>Regras básicas</b><span>Leia antes de começar o turno</span></button>
+      <h2 class="sec">Temas</h2>
+      <div class="temas" id="temas"></div>
+    </section>
+  </main>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <form id="form" class="campo" autocomplete="off">
+    <input id="pergunta" type="text" placeholder="Pergunte aqui…" aria-label="Sua pergunta" enterkeyhint="send">
+    <button id="btnMic" type="button" class="mic" aria-label="Perguntar por voz">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+    </button>
+    <button id="btnEnviar" type="submit" class="enviar" aria-label="Enviar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg>
+    </button>
+  </form>
+
+  <script src="porta.js?v=18"></script>
+</body>
+</html>
