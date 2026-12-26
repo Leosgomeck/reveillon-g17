@@ -10,6 +10,7 @@
 
   // expressões de várias palavras -> token único
   var FRASES = [
+    [/\b(preco|valor|quanto (custa|e|sai|ta|esta)) (d?[ao] |uma? |para )?(mesa|camarote|mezanino|pista|entrada)\b/g, 'precoingresso'],
     [/lava ?jato/g, 'lavajato'], [/qr ?code/g, 'qrcode'], [/gov ?br/g, 'govbr'], [/meia ?noite/g, 'meianoite'],
     [/g ?store/g, 'gstore'], [/porco e prosa/g, 'porco prosa'], [/caixa movel/g, 'cxmovel'], [/cx movel/g, 'cxmovel'],
     [/de menor/g, 'menor'], [/menor de idade/g, 'menor'], [/boas vindas/g, 'boasvindas'], [/que horas/g, 'horario'],
