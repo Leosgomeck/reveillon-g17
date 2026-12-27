@@ -116,12 +116,12 @@
 
   Engine.prototype.fichaMesa = function (n) {
     var donos = this.mesaDe(n);
-    var f = { id: 'mesa-' + n, tema: 'Mesas', topico: 'Mesa ' + n, passos: [], fonte: 'PR · MT · DL' };
+    var f = { id: 'mesa-' + n, tema: 'Mesas', topico: 'Mesa ' + n, passos: [], fonte: 'DL · PR · MT' };
     if (!donos.length) {
       f.resposta = 'Mesa ' + n + ' não consta na divisão (mesas 1 a 59).';
       f.passos.push('Confirmar com a coordenação.');
     } else {
-      f.resposta = 'Mesa ' + n + ': ' + donos.join(' e ') + ', lado ' + (n <= 17 ? 'DIREITO' : 'ESQUERDO') + ' do palco.';
+      f.resposta = 'Mesa ' + n + ': concierges ' + donos.join(' / ') + ', lado ' + (n <= 17 ? 'DIREITO' : 'ESQUERDO') + ' do palco.';
       if (donos.length > 1) f.passos.push('Confirmar com a coordenação qual concierge atende.');
       f.passos.push('Mesa do térreo: pulseira VERDE, espumante com 4 taças até 23h.');
     }
