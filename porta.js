@@ -1,6 +1,6 @@
 /* Abertura (vídeo) e senha. As fichas vêm cifradas em base.json e só abrem com a senha certa. */
 (function () {
-  var V = '22';
+  var V = '23';
   var $ab = document.getElementById('abertura');
   var $video = document.getElementById('video');
   var $porta = document.getElementById('porta');
@@ -9,7 +9,7 @@
   var $entrar = document.getElementById('btnEntrar');
   var $ver = document.getElementById('btnVer');
   var CHAVE = 'g17-senha';
-  var base = null;
+  var base = null, chave = null, midias = {};
 
   function guardada() { try { return sessionStorage.getItem(CHAVE); } catch (e) { return null; } }
   function guardar(s) { try { sessionStorage.setItem(CHAVE, s); } catch (e) {} }
@@ -41,11 +41,26 @@
             k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
         })
         .then(function (k) {
-          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(b.iv) }, k, bytes(b.dados)).catch(function () { return null; });
+          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(b.iv) }, k, bytes(b.dados))
+            .then(function (d) { chave = k; return d; }, function () { return null; });
         })
         .then(function (d) { return d && JSON.parse(new TextDecoder().decode(d)); });
     });
   }
+
+  // Vídeos das fichas: também cifrados (12 bytes de iv + dados). Devolve o endereço local do vídeo.
+  window.G17_MIDIA = function (nome) {
+    if (!midias[nome]) {
+      midias[nome] = fetch(nome + '.bin?v=' + V).then(function (r) {
+        if (!r.ok) throw new Error('rede');
+        return r.arrayBuffer();
+      }).then(function (a) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(a, 0, 12) }, chave, new Uint8Array(a, 12));
+      }).then(function (d) { return URL.createObjectURL(new Blob([d], { type: 'video/mp4' })); });
+      midias[nome].catch(function () { delete midias[nome]; });
+    }
+    return midias[nome];
+  };
 
   function script(src) {
     return new Promise(function (ok, falha) {
@@ -56,7 +71,7 @@
   }
 
   function entrar(d) {
-    window.G17_TEMAS = d.TEMAS; window.G17_FICHAS = d.FICHAS; window.G17_MESAS = d.MESAS; window.G17_FONTES = d.FONTES;
+    window.G17_TEMAS = d.TEMAS; window.G17_FICHAS = d.FICHAS; window.G17_MESAS = d.MESAS; window.G17_FONTES = d.FONTES; window.G17_CAPAS = d.CAPAS;
     return script('engine.js').then(function () { return script('app.js'); }).then(function () {
       $ab.remove(); $porta.remove();
       document.body.classList.remove('fechado');

@@ -193,3 +193,9 @@ body {
 .menu { height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--verm); background: var(--sup); color: #fff; font: 600 15px var(--corpo); cursor: pointer; white-space: nowrap; }
 .voltar { display: block; width: 100%; min-height: 50px; margin-top: 16px; border: 1px solid var(--verm); border-radius: 10px; background: var(--sup2); color: #fff; font: 600 16px var(--corpo); cursor: pointer; }
 .menu:active, .voltar:active { background: var(--verm); }
+
+/* Vídeo na ficha */
+.video-nome { font-weight: 600; margin-bottom: 8px; }
+.video video { display: block; width: 100%; max-width: 340px; aspect-ratio: 9 / 16; max-height: 70vh; margin: 0 auto; background: #000; border-radius: 10px; }
+.video-info { text-align: center; font-size: 14px; color: var(--apagado); margin-top: 8px; }
+.video-info:empty { display: none; }

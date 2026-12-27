@@ -43,6 +43,7 @@
     if (noMenu) return;
     noMenu = true;
     pararAudio();
+    pararVideos();
     if (ouvindo) { try { rec.abort(); } catch (e) {} }
     while ($inicio.nextSibling) $conv.removeChild($inicio.nextSibling);
     $inicio.hidden = false;
@@ -88,6 +89,7 @@
   function falar(f, btn) {
     if (!tts) return;
     pararAudio();
+    pararVideos();
     // frases curtas: evita corte de áudio longo em alguns navegadores
     var frases = (textoFala(f).match(/[^.!?]+[.!?]*/g) || []).map(function (x) { return x.trim(); }).filter(Boolean);
     if (btn) { tocando = btn; btn.classList.add('ativo'); btn.textContent = '■ Parar'; }
@@ -116,6 +118,34 @@
     return s;
   }
 
+  // ---------- vídeo dentro da ficha ----------
+  function pararVideos(menos) {
+    Array.prototype.forEach.call($conv.querySelectorAll('video'), function (v) { if (v !== menos) v.pause(); });
+  }
+  function blocoVideo(x) {
+    var b = bloco('Vídeo', 'video');
+    b.appendChild(el('p', 'video-nome', x.t));
+    var v = el('video');
+    v.controls = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    v.setAttribute('aria-label', x.t);
+    if (window.G17_CAPAS && G17_CAPAS[x.arquivo]) v.poster = G17_CAPAS[x.arquivo];
+    v.addEventListener('play', function () { pararAudio(); pararVideos(v); });
+    var info = el('p', 'video-info');
+    info.setAttribute('role', 'status');
+    b.appendChild(v); b.appendChild(info);
+    function carregar() {
+      info.textContent = 'Carregando o vídeo…';
+      G17_MIDIA(x.arquivo).then(function (url) {
+        v.src = url; info.textContent = '';
+      }).catch(function () {
+        info.textContent = 'O vídeo não carregou. Confira a internet. ';
+        info.appendChild(botao('chip', 'Tentar de novo', carregar));
+      });
+    }
+    carregar();
+    return b;
+  }
+
   function cartao(f, vazio) {
     var c = el('article', 'resp' + (vazio ? ' vazio' : ''));
     var topo = el('div', 'resp-topo');
@@ -132,6 +162,7 @@
     c.appendChild(el('h2', null, f.topico));
     c.appendChild(el('p', 'resposta', f.resposta));
 
+    (f.videos || []).forEach(function (x) { c.appendChild(blocoVideo(x)); });
     if (f.passos && f.passos.length) {
       var b = bloco('Como fazer');
       var ul = el('ul');
@@ -316,6 +347,7 @@
   } else {
     $mic.addEventListener('click', function () {
       if (ouvindo) { try { rec.stop(); } catch (x) {} return; }
+      pararVideos();
       // só interrompe a leitura se estiver falando; espera o áudio liberar o microfone
       if (tts && (speechSynthesis.speaking || speechSynthesis.pending)) {
         pararAudio();
