@@ -15,7 +15,7 @@
     [/\bma?[yi] ?tapp?\b/g, 'mytapp'], [/lava ?jato/g, 'lavajato'], [/qr ?code/g, 'qrcode'], [/gov ?br/g, 'govbr'], [/meia ?noite/g, 'meianoite'],
     [/g ?store/g, 'gstore'], [/porco e prosa/g, 'porco prosa'], [/caixa movel/g, 'cxmovel'], [/cx movel/g, 'cxmovel'],
     [/de menor/g, 'menor'], [/menor de idade/g, 'menor'], [/boas vindas/g, 'boasvindas'], [/que horas/g, 'horario'],
-    [/acabou o chope/g, 'barril'], [/acabou chope/g, 'barril'], [/b ?side/g, 'bside'], [/open ?bar/g, 'openbar']
+    [/acabou o chope/g, 'barril'], [/acabou chope/g, 'barril'], [/b ?side/g, 'bside'], [/open ?bar/g, 'openbar'], [/open ?drinks?/g, 'opendrink']
   ];
 
   // sinônimo -> forma canônica
