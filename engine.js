@@ -10,8 +10,9 @@
 
   // expressões de várias palavras -> token único
   var FRASES = [
+    [/\bcartao\b.{0,25}\bnao (esta |ta )?(funciona|funcionando|passa|passando|le|lendo)\b/g, 'cartaodefeito'],
     [/\b(preco|valor|quanto (custa|e|sai|ta|esta)) (d?[ao] |uma? |para )?(mesa|camarote|mezanino|pista|entrada)\b/g, 'precoingresso'],
-    [/lava ?jato/g, 'lavajato'], [/qr ?code/g, 'qrcode'], [/gov ?br/g, 'govbr'], [/meia ?noite/g, 'meianoite'],
+    [/\bma?[yi] ?tapp?\b/g, 'mytapp'], [/lava ?jato/g, 'lavajato'], [/qr ?code/g, 'qrcode'], [/gov ?br/g, 'govbr'], [/meia ?noite/g, 'meianoite'],
     [/g ?store/g, 'gstore'], [/porco e prosa/g, 'porco prosa'], [/caixa movel/g, 'cxmovel'], [/cx movel/g, 'cxmovel'],
     [/de menor/g, 'menor'], [/menor de idade/g, 'menor'], [/boas vindas/g, 'boasvindas'], [/que horas/g, 'horario'],
     [/acabou o chope/g, 'barril'], [/acabou chope/g, 'barril'], [/b ?side/g, 'bside'], [/open ?bar/g, 'openbar']
@@ -154,7 +155,7 @@
     }).sort(function (a, b) { return b.s - a.s; });
 
     var best = ranked[0];
-    var MIN = 3.65;
+    var MIN = 3.75;
     if (!out.principal) {
       if (!best || best.s < MIN) return out;
       out.principal = best.f;
