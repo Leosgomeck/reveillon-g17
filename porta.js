@@ -1,6 +1,6 @@
 /* Abertura (vídeo) e senha. As fichas vêm cifradas em base.json e só abrem com a senha certa. */
 (function () {
-  var V = '23';
+  var V = '24';
   var $ab = document.getElementById('abertura');
   var $video = document.getElementById('video');
   var $porta = document.getElementById('porta');
