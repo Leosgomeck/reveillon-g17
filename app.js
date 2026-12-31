@@ -274,7 +274,6 @@
   G17_FICHAS.filter(function (f) { return f.destaque; }).forEach(function (f) {
     $destaque.appendChild(el('h2', null, f.topico));
     (f.tabelas || []).forEach(function (t) { $destaque.appendChild(tabela(t)); });
-    $destaque.appendChild(botao('chip', 'Ver como cobrar', function () { mostrar(f); }));
     $destaque.hidden = false;
   });
   document.getElementById('btnBasico').addEventListener('click', function () {
