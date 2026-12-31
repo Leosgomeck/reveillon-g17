@@ -72,11 +72,16 @@
   if (tts) { escolherVoz(); speechSynthesis.onvoiceschanged = escolherVoz; }
 
   function textoFala(f) {
-    var partes = [f.resposta].concat(f.passos || []);
+    var partes = [f.resposta];
+    (f.tabelas || []).forEach(function (t) {
+      partes.push(t.t);
+      t.linhas.forEach(function (l) { partes.push(l[0] + ': ' + l[l.length - 1]); });
+    });
+    partes = partes.concat(f.passos || []);
     if (f.script && f.script.length) partes.push('O que falar: ' + f.script.join(' '));
     return partes.join('. ')
       .replace(/https?:\/\/\S+/g, '')
-      .replace(/R\$ ?/g, '').replace(/–/g, ' a ').replace(/·/g, ',').replace(/"/g, '')
+      .replace(/R\$ ?(\d+(?:[.,]\d+)*)/g, '$1 reais').replace(/–/g, ' a ').replace(/·/g, ',').replace(/"/g, '')
       .replace(/\.\s*\./g, '.');
   }
 
@@ -146,6 +151,23 @@
     return b;
   }
 
+  // ---------- tabela (o conteúdo vem das fichas cifradas) ----------
+  function tabela(t) {
+    var tb = el('table', 'tabela');
+    tb.appendChild(el('caption', null, t.t));
+    var th = el('thead'), tr = el('tr');
+    t.cab.forEach(function (c) { var h = el('th', null, c); h.scope = 'col'; tr.appendChild(h); });
+    th.appendChild(tr); tb.appendChild(th);
+    var corpo = el('tbody');
+    t.linhas.forEach(function (l) {
+      var r = el('tr');
+      l.forEach(function (v, i) { var c = el(i ? 'td' : 'th', null, v); if (!i) c.scope = 'row'; r.appendChild(c); });
+      corpo.appendChild(r);
+    });
+    tb.appendChild(corpo);
+    return tb;
+  }
+
   function cartao(f, vazio) {
     var c = el('article', 'resp' + (vazio ? ' vazio' : ''));
     var topo = el('div', 'resp-topo');
@@ -162,6 +184,7 @@
     c.appendChild(el('h2', null, f.topico));
     c.appendChild(el('p', 'resposta', f.resposta));
 
+    (f.tabelas || []).forEach(function (t) { c.appendChild(tabela(t)); });
     (f.videos || []).forEach(function (x) { c.appendChild(blocoVideo(x)); });
     if (f.passos && f.passos.length) {
       var b = bloco('Como fazer');
@@ -247,6 +270,13 @@
   }
 
   // ---------- tela inicial ----------
+  var $destaque = document.getElementById('destaque');
+  G17_FICHAS.filter(function (f) { return f.destaque; }).forEach(function (f) {
+    $destaque.appendChild(el('h2', null, f.topico));
+    (f.tabelas || []).forEach(function (t) { $destaque.appendChild(tabela(t)); });
+    $destaque.appendChild(botao('chip', 'Ver como cobrar', function () { mostrar(f); }));
+    $destaque.hidden = false;
+  });
   document.getElementById('btnBasico').addEventListener('click', function () {
     mostrar(G17_FICHAS.filter(function (f) { return f.id === 'regras-basicas'; })[0]);
   });
